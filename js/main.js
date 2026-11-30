@@ -14,100 +14,91 @@ const navLinks = document.querySelectorAll('a');
 const filters = document.querySelector('.filters');
 const filter = document.querySelectorAll('.filter');
 const cards = document.querySelectorAll('.menuCard');
-const today = new Date();
-const day = today.getDay();
-
-const status = document.querySelector("#open-status");
-const dayCell = document.querySelector(`tr[data-day="${day}"]`);
-const row = dayCell ? dayCell.closest("tr") : null;
+var day = new Date().getDay();
+const todayCell = document.querySelector(`th[data-day="${day}"]`);
+const openRow = todayCell?.closest('tr');
+openRow?.classList.add('is-today');
+const times = openRow?.querySelectorAll('time');
 
 hamburger.hidden = false;
 filters.hidden = false;
 
-function toMinutes(time) {
-  const [hours, minutes] = time.split(":").map(Number);
-  return hours * 60 + minutes;
+if (times && times.length === 2) {
+   const openingTime = times[0].getAttribute('datetime');
+   const closingTime = times[1].getAttribute('datetime');
+
+   function toMinutes(time) {
+      const [hours, minutes] = time.split(':').map(Number);
+      return hours * 60 + minutes;
+   }
+
+   const openingMinutes = toMinutes(openingTime);
+   const closingMinutes = toMinutes(closingTime);
+
+   const now = new Date();
+   const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+   const status = document.querySelector('#open-status');
+
+   if (currentMinutes >= openingMinutes &&
+        currentMinutes < closingMinutes) {
+
+        status.textContent = 'Open now';
+        status.classList.add('status--open');
+        status.classList.remove('status--closed');
+
+    } else {
+
+        status.textContent = 'Closed now';
+        status.classList.add('status--closed');
+        status.classList.remove('status--open');
+    }
+
+    status.hidden = false;
 }
 
-function isOpen(row) {
-  const times = row.querySelectorAll("time");
+   const year = document.querySelector('#year');
+   year.textContent = new Date().getFullYear();
 
-  const openingTime = times[0].getAttribute("datetime");
-  const closingTime = times[1].getAttribute("datetime");
+   function getFullYear(year) {
+      if (!year) return;
+   }
 
-  const openingMinutes = toMinutes(openingTime);
-  const closingMinutes = toMinutes(closingTime);
-
-  const currentMinutes =
-    today.getHours() * 60 + today.getMinutes();
-
-  return currentMinutes >= openingMinutes &&
-         currentMinutes < closingMinutes;
-}
-console.log("Today's day:", day);
-console.log("Today's row:", row);
-console.log("Status element:", status);
-console.log("Opening hours:", row?.querySelectorAll("time"));
-
-if (row) {
-  row.classList.add("is-today");
-
-  if (isOpen(row)) {
-    status.textContent = "Open now";
-    status.classList.add("status--open");
-    status.classList.remove("status--closed");
-  } else {
-    status.textContent = "Closed now";
-    status.classList.add("status--closed");
-    status.classList.remove("status--open");
-  }
-
-  status.hidden = false;
-}
-
-
-const year = document.querySelector('#year');
-year.textContent = new Date().getFullYear();
-
-function getFullYear(year) {
-   if (!year) return;
-}
-
-hamburger.addEventListener('click', () => {
-   const isExpanded = hamburger.getAttribute("aria-expanded") === 'true';
-   hamburger.setAttribute('aria-expanded', String(!isExpanded));
-   navItem.classList.toggle('is-open', !isExpanded);
-});
-
-navLinks.forEach(link => {
-   link.addEventListener('click', () => {
-      navItem.classList.remove('is-open');
-      hamburger.setAttribute('is-open', 'false');
+   hamburger.addEventListener('click', () => {
+      const isExpanded = hamburger.getAttribute("aria-expanded") === 'true';
+      hamburger.setAttribute('aria-expanded', String(!isExpanded));
+      navItem.classList.toggle('is-open', !isExpanded);
    });
-});
 
-filter.forEach(button => {
-   button.addEventListener('click', () => {
-
-      const isFiltered = button.dataset.filter;
-
-      // Update active button
-      filter.forEach(btn => {
-         btn.setAttribute('aria-pressed', 'false');
-      });
-
-      button.setAttribute('aria-pressed', 'true');
-
-      // Filter cards
-      cards.forEach(card => {
-         const filterCategory = card.querySelector('.category').dataset.category;
-
-         if (isFiltered !== "all" && filterCategory !== isFiltered) {
-           card.setAttribute('aria-hidden', 'true');
-         } else {
-           card.setAttribute('aria-hidden', 'false');
-         }
+   navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+         navItem.classList.remove('is-open');
+         hamburger.setAttribute('is-open', 'false');
       });
    });
-});
+
+   filter.forEach(button => {
+      button.addEventListener('click', () => {
+
+         const isFiltered = button.dataset.filter;
+
+         // Update active button
+         filter.forEach(btn => {
+            btn.setAttribute('aria-pressed', 'false');
+         });
+
+         button.setAttribute('aria-pressed', 'true');
+
+         // Filter cards
+         cards.forEach(card => {
+            const filterCategory = card.querySelector('.category').dataset.category;
+
+            if (isFiltered !== "all" && filterCategory !== isFiltered) {
+               card.setAttribute('aria-hidden', 'true');
+            } else {
+               card.setAttribute('aria-hidden', 'false');
+            }
+         });
+      });
+   });
 
