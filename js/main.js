@@ -7,22 +7,8 @@ const filters = document.querySelectorAll('.filters');
 const filter = document.querySelectorAll('.filter');
 const cards = document.querySelectorAll('.menuCard');
 
-var day = new Date().getDay();
-const todayCell = document.querySelectorAll(`th[data-day="${day}"]`);
-const openRow = todayCell?.closest('tr');
-openRow?.classList.add('is-today');
-const times = openRow?.querySelectorAll('time');
-
-const form = document.querySelector('form');
-form.noValidate = true;
-
-const errorMessages = {
-   email: 'Please enter a valid email address.'
-};
-
-const email = document.querySelector('#email');
-const emailError = document.querySelector('#email-error');
-const formStatus = document.querySelector('.form-status');
+hamburger.hidden = false;
+filters.hidden = false;
 
 const themeButton = document.querySelector('.theme-toggle');
 themeButton.hidden = false;
@@ -57,6 +43,17 @@ themeButton.addEventListener('click', () => {
    localStorage.setItem('theme', newTheme);
 });
 
+const form = document.querySelector('form');
+form.noValidate = true;
+
+const errorMessages = {
+   email: 'Please enter a valid email address.'
+};
+
+const email = document.querySelector('#email');
+const emailError = document.querySelector('#email-error');
+const formStatus = document.querySelector('.form-status');
+
 function validateField(field) {
    const isValid = field.validity.valid;
 
@@ -78,8 +75,11 @@ form.addEventListener('submit', (event) => {
    formStatus.textContent = 'Form submitted!';
 });
 
-hamburger.hidden = false;
-filters.hidden = false;
+var day = new Date().getDay();
+const todayCell = document.querySelector(`th[data-day="${day}"]`);
+const openRow = todayCell.closest('tr');
+openRow?.classList.add('is-today');
+const times = openRow?.querySelectorAll('time');
 
 if (times && times.length === 2) {
    const openingTime = times[0].getAttribute('datetime');
@@ -101,15 +101,19 @@ if (times && times.length === 2) {
    if (currentMinutes >= openingMinutes &&
       currentMinutes < closingMinutes) {
 
-      status.textContent = 'Open now - closes at ';
+      status.textContent = `Open now - closes at ${closingTime}`;
       status.classList.add('status--open');
       status.classList.remove('status--closed');
 
-   } else {
+   } else if(currentMinutes < openingMinutes && 
+      currentMinutes >= closingMinutes
+   ) {
 
-      status.textContent = 'Closed now opens at ';
+      status.textContent = `Closed now opens at ${openingTime} `;
       status.classList.add('status--closed');
       status.classList.remove('status--open');
+   } else {
+      console.log('error: time not found');
    }
 
    status.hidden = false;

@@ -575,7 +575,8 @@ header {
    border-radius: var(--radius-pill);
    border: 1px solid var(--color-border-strong);
    width: fit-content;
-   padding: 0 var(--space-s);
+   padding-left: var(--space-s);
+   padding-right: var(--space-l);
 }
 
 .is-today{
