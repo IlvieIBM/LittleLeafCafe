@@ -1,0 +1,58 @@
+.menuGrid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+   gap: var(--space-m);
+
+   .menuCard {
+      display: flex;
+      flex-direction: column;
+      margin-top: auto;
+      background-color: var(--color-surface);
+      padding: var(--space-l);
+      border-radius: var(--radius-m);
+      border: 2px solid var(--color-border);
+      box-shadow: 0 2px 14px var(--color-border);
+
+      .icon {
+         width: 3.5rem;
+         height: 3.5rem;
+
+         display: grid;
+         place-items: center;
+
+         border-radius: 50%;
+         background-color: var(--color-bg);
+
+         font-size: 30px;
+      }
+
+      .menuItem {
+         display: flex;
+         justify-content: space-between;
+         align-items: baseline;
+
+         p {
+            color: var(--color-primary);
+            font-weight: 700;
+         }
+      }
+
+      .description {
+         color: var(--color-muted);
+      }
+
+      .category {
+         margin-top: auto;
+         padding: var(--space-xs) var(--space-s);
+         background-color: var(--color-surface-alt);
+         border-radius: var(--radius-pill);
+         width: fit-content;
+      }
+
+      &:hover {
+         background-color: var(--color-surface-alt);
+         transform: translateY(-2px);
+         transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+   }
+}

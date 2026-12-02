@@ -1,0 +1,46 @@
+.contact {
+   display: grid;
+
+   align-items: start;
+
+   @media (min-width: 48em) {
+      grid-template-columns: 2fr 3fr;
+   }
+
+   .form {
+      display: grid;
+      gap: var(--space-l);
+      align-items: start;
+
+      .field {
+         display: grid;
+         gap: var(--space-xs);
+         align-items: start;
+      }
+
+      input,
+      select,
+      textarea {
+         width: 100%;
+         padding: var(--space-s);
+         border: 2px solid var(--color-border-strong);
+         border-radius: var(--radius-s);
+         resize: vertical;
+         background-color: transparent;
+      }
+
+      .newsletterCheckbox {
+         display: flex;
+         align-items: center;
+         justify-self: start;
+         gap: var(--space-s);
+
+         input {
+            width: auto;
+            margin: 0;
+            accent-color: var(--color-primary);
+         }
+
+      }
+   }
+}

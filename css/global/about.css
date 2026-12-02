@@ -1,0 +1,43 @@
+.about {
+   display: grid;
+   gap: var(--space-s);
+
+   @media (min-width: 48em) {
+      grid-template-columns: 3fr 2fr;
+   }
+
+   figure {
+      border-left: 2px solid var(--color-accent);
+      padding-left: var(--space-s);
+      margin: 0%;
+
+      blockquote {
+         margin-left: 0;
+         font-style: italic;
+         font-size: 20px;
+         font-family: var(--font-heading);
+      }
+
+      figcaption {
+         color: var(--color-muted);
+      }
+   }
+
+   ul {
+
+      li {
+         list-style: none;
+         position: relative;
+         padding-left: var(--space-xl);
+
+         &::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: green;
+            font-weight: bold;
+         }
+      }
+   }
+}

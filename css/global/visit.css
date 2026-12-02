@@ -1,0 +1,64 @@
+.visit {
+   display: grid;
+
+   gap: var(--space-m);
+
+   @media (min-width: 48em) {
+      grid-template-columns: 1fr 1fr;
+   }
+
+   table {
+      width: 100%;
+      border-collapse: collapse;
+
+
+      caption {
+         font-family: var(--font-heading);
+         font-size: 20px;
+         font-weight: bold;
+         text-align: left;
+         margin-bottom: 10px;
+      }
+
+      thead {
+         color: var(--color-muted);
+         text-transform: uppercase;
+
+         th {
+            padding: var(--space-s);
+         }
+
+         th:first-child {
+            text-align: left;
+         }
+
+         th:last-child {
+            text-align: right;
+         }
+      }
+
+      tbody {
+
+         th {
+            text-align: left;
+            font-weight: 400;
+            padding: var(--space-xs);
+         }
+
+         td {
+            text-align: end;
+            font-variant-numeric: tabular-nums;
+            padding: var(--space-xs);
+         }
+      }
+
+      tr {
+         padding: --space-s 0;
+         border-bottom: 1px solid #999999;
+      }
+   }
+
+   .card {
+      height: max-content;
+   }
+}
